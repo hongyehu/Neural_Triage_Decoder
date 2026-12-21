@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software or the released networks, please cite the paper below."
+title: "Neural Triage Decoder"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/hongyehu/Neural_Triage_Decoder"
+authors:
+  - family-names: Hu
+    given-names: Hong-Ye
+  - family-names: Wang
+    given-names: Zhenlai
+  - family-names: Luo
+    given-names: Binzhao
+  - family-names: Xiang
+    given-names: Tao
+  - family-names: Zhao
+    given-names: Chen
+preferred-citation:
+  type: article
+  title: "Fast and accurate neural triage decoding of ultra-high-rate quantum LDPC codes"
+  authors:
+    - family-names: Hu
+      given-names: Hong-Ye
+    - family-names: Wang
+      given-names: Zhenlai
+    - family-names: Luo
+      given-names: Binzhao
+    - family-names: Xiang
+      given-names: Tao
+    - family-names: Zhao
+      given-names: Chen
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2610.40490"
+  url: "https://arxiv.org/abs/2610.40490"

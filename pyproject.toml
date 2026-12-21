@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-triage-decoder"
+version = "1.0.0"
+description = "Triage: a neural decoder (NeuralMP + iterative decoding + diversification) for high-rate quantum LDPC codes"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "triage/codes/data/mitten/LICENSE"]
+authors = [
+    { name = "Hong-Ye Hu" },
+    { name = "Zhenlai Wang" },
+    { name = "Binzhao Luo" },
+    { name = "Tao Xiang" },
+    { name = "Chen Zhao" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.2",
+]
+
+[project.urls]
+Repository = "https://github.com/hongyehu/Neural_Triage_Decoder"
+Paper = "https://arxiv.org/abs/2610.40490"
+
+[project.optional-dependencies]
+stim = ["stim>=1.13"]
+acceleration = ["triton>=3.0"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["triage*"]
+
+[tool.setuptools.package-data]
+"triage.codes" = ["data/mitten/*/*.npy", "data/mitten/README.md", "data/mitten/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning"]

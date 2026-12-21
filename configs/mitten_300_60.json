@@ -1,0 +1,91 @@
+{
+  "name": "mitten_300_60",
+  "description": "Mitten code [[300, 60, 14]], depolarizing phenomenological noise, 8 rounds.",
+  "code": {
+    "name": "mitten_300_60",
+    "family": "mitten (non-abelian lifted product)",
+    "n": 300,
+    "k": 60,
+    "distance": 14,
+    "check_matrices": "triage/codes/data/mitten/300_60_14"
+  },
+  "noise": {
+    "model": "depolarizing",
+    "rounds": 8,
+    "meas_ratio": 1.3333333333333333,
+    "p_train": 0.03
+  },
+  "dem": {
+    "detectors": 2160,
+    "faults": 9120,
+    "observables": 120
+  },
+  "network": {
+    "hidden": 128,
+    "rounds": 96,
+    "coord_dim": 8,
+    "tied": false,
+    "parameters": 9615449
+  },
+  "decoder": {
+    "max_iterations": 4,
+    "temperature": 1.0,
+    "search": {
+      "pool": 48,
+      "max_weight": 3,
+      "num_per_weight": 32,
+      "signals": [
+        "low_confidence",
+        "late_flips"
+      ],
+      "fallback_weight": 4,
+      "fallback_pool": 32,
+      "fallback_num": 192,
+      "silent_threshold": 4
+    }
+  },
+  "training": {
+    "p_train": 0.03,
+    "seed": 20261030,
+    "steps": 36000,
+    "batch_size": 64,
+    "optimizer": "muon",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "pos_weight": 8.0,
+    "fault_weight": 1.0,
+    "logical_weight": 1.0,
+    "syndrome_weight": 1.0,
+    "hard_frac": 0.3,
+    "hard_band": [
+      165,
+      212
+    ],
+    "replay_frac": 0.35,
+    "bank_capacity": 100000,
+    "bank_evict_after": 5,
+    "bank_max_draw_frac": 0.1,
+    "augmentation": null,
+    "eval_every": 500,
+    "eval_shots": 16384,
+    "grad_checkpoint": true,
+    "mixed_precision": "bfloat16 autocast",
+    "gpus": 2,
+    "initialization": "see training_notes",
+    "snapshot": "EMA weights at step 36000"
+  },
+  "training_notes": [
+    "The checkpoint stores p_train, seed, the snapshot step (36000, EMA), bfloat16 autocast and 2-GPU data-parallel training with 32 shots per GPU. The remaining values are those of the launch recipe of this model family.",
+    "The run was extended in stages (to 24000 and then to 36000 steps); the exact schedule of the earlier stages and their initialization are not stored with the checkpoint.",
+    "hard_band is [E + 1.24 sigma, E + 5.2 sigma] of the fault count at p_train (triage.default_hard_band).",
+    "No symmetry augmentation: the group is non-abelian and no verified symmetry group was used."
+  ],
+  "checkpoint": {
+    "file": "mitten_300_60.pt",
+    "md5": "a848e64efb38853a4e20de2ce7a0b5e2",
+    "source_md5": "8c78a8c57dcba5344731616872d9a701"
+  }
+}

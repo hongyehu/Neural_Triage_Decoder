@@ -1,0 +1,109 @@
+{
+  "name": "lp_1122_148",
+  "description": "Lifted-product code [[1122, 148, d<=20]], independent X/Z phenomenological noise, 5 rounds.",
+  "code": {
+    "name": "lp_1122_148",
+    "family": "lifted product",
+    "n": 1122,
+    "k": 148,
+    "distance": "<=20",
+    "seed_matrix_exponents": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        19,
+        11,
+        26
+      ],
+      [
+        0,
+        13,
+        2,
+        15,
+        21
+      ]
+    ],
+    "lift_size": 33
+  },
+  "noise": {
+    "model": "independent",
+    "rounds": 5,
+    "p_train": 0.02
+  },
+  "dem": {
+    "detectors": 5940,
+    "faults": 16170,
+    "observables": 296
+  },
+  "network": {
+    "hidden": 128,
+    "rounds": 12,
+    "coord_dim": 8,
+    "tied": false,
+    "parameters": 1207225
+  },
+  "decoder": {
+    "max_iterations": 4,
+    "temperature": 1.0,
+    "search": {
+      "pool": 48,
+      "max_weight": 3,
+      "num_per_weight": 32,
+      "signals": [
+        "low_confidence",
+        "late_flips"
+      ],
+      "fallback_weight": 4,
+      "fallback_pool": 32,
+      "fallback_num": 192,
+      "silent_threshold": 4
+    }
+  },
+  "training": {
+    "p_train": 0.02,
+    "seed": 20260628,
+    "steps": 40000,
+    "batch_size": null,
+    "optimizer": null,
+    "lr": null,
+    "weight_decay": null,
+    "warmup_steps": null,
+    "grad_clip": null,
+    "ema_decay": null,
+    "pos_weight": 8.0,
+    "fault_weight": 1.0,
+    "logical_weight": 1.0,
+    "syndrome_weight": 1.0,
+    "hard_frac": 0.5,
+    "hard_band": [
+      290,
+      370
+    ],
+    "replay_frac": 0.25,
+    "bank_capacity": 100000,
+    "bank_evict_after": null,
+    "bank_max_draw_frac": null,
+    "augmentation": "cyclic lift translations (group order 33)",
+    "eval_every": 1000,
+    "eval_shots": null,
+    "initialization": "warm start from an earlier 12-round network of the same architecture",
+    "snapshot": "best probe during training (step 33000, single-pass word error rate 0.0091875 at p = 0.02)"
+  },
+  "training_notes": [
+    "Values that are null were not stored with the checkpoint (batch size, optimizer, learning rate, weight decay, warm-up, gradient clipping, EMA decay, bank graduation threshold, probe size).",
+    "The hard band was set by hand for this network; it is not the sigma rule used for the other two.",
+    "pos_weight and the unit loss weights are the defaults of the training script; the syndrome term (weight 1.0) is recorded in the checkpoint."
+  ],
+  "checkpoint": {
+    "file": "lp_1122_148.pt",
+    "md5": "28b4d01e7d6f21943eb6681a20509033",
+    "source_md5": "c806da957a61a993ffa09b924e79570d"
+  }
+}

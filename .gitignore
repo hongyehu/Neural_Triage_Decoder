@@ -1,0 +1,18 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# outputs of training / evaluation runs
+runs/
+*.log
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
